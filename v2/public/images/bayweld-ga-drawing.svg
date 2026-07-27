@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#dccfb2"/>
+  <path d="M0 558 C 400 486.00000000000006, 640 630, 992 567 S 1600 612, 1600 540 V 900 H 0 Z" fill="#b5a37c" opacity="0.35"/>
+  <path d="M0 666 C 480 594, 880.0000000000001 738, 1600 648 V 900 H 0 Z" fill="#b5a37c" opacity="0.5"/>
+  <circle cx="1248" cy="216" r="81" fill="#f6f2e9" opacity="0.55"/>
+  <rect x="96" y="54" width="1408" height="792" fill="none" stroke="#f6f2e9" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round" opacity="0.7" rx="24"/>
+  <text x="800" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#f6f2e9">Placeholder — bayweld-ga-drawing.svg</text>
+  <text x="800" y="435.6" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#f6f2e9" opacity="0.9">Replace with: General arrangement drawing sheet (16:9)</text>
+</svg>

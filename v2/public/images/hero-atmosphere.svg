@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <rect width="1000" height="1250" fill="#7d959c"/>
+  <path d="M0 775 C 250 675, 400 875, 620 787.5 S 1000 850.0000000000001, 1000 750 V 1250 H 0 Z" fill="#47656e" opacity="0.35"/>
+  <path d="M0 925 C 300 825, 550 1025, 1000 900 V 1250 H 0 Z" fill="#47656e" opacity="0.5"/>
+  <circle cx="780" cy="300" r="90" fill="#f6f2e9" opacity="0.55"/>
+  <rect x="60" y="75" width="880" height="1100" fill="none" stroke="#f6f2e9" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round" opacity="0.7" rx="24"/>
+  <text x="500" y="525" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#f6f2e9">Placeholder — hero-atmosphere.svg</text>
+  <text x="500" y="561" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#f6f2e9" opacity="0.9">Replace with: You at work — boat shop or on deck in Alaska (portrait, 4:5)</text>
+</svg>

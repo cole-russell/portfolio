@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — warm, tactile, editorial.
+   Bone paper, charcoal-brown ink, and accents drawn from clay, sand, stone,
+   rust, olive, sea, and aluminum.
+   ========================================================================== */
+@theme {
+  --color-bone: #f6f2e9;
+  --color-bone-raised: #fbf8f1;
+  --color-bone-deep: #efe9db;
+  --color-ink: #2c2823;
+  --color-ink-soft: #5a5347;
+  --color-ink-faint: #8b8370;
+  --color-clay: #a6553c;
+  --color-clay-deep: #8a4630;
+  --color-sand: #d8c8a8;
+  --color-stone: #a49c8c;
+  --color-olive: #6e7052;
+  --color-sea: #47656e;
+  --color-aluminum: #979c9e;
+  --color-line: #e2dbc9;
+  --color-line-strong: #cfc6ad;
+
+  --shadow-soft: 0 1px 2px rgba(44, 40, 35, 0.05), 0 12px 32px -16px rgba(44, 40, 35, 0.18);
+  --shadow-lift: 0 2px 4px rgba(44, 40, 35, 0.06), 0 20px 44px -20px rgba(44, 40, 35, 0.24);
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-karla), "Segoe UI", -apple-system, sans-serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+/* Subtle paper grain over everything — cheap (one data-URI), fixed, non-interactive. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Editorial primitives
+   ========================================================================== */
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Eyebrow label above section titles */
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  font-weight: 600;
+}
+
+/* Thin, slightly imperfect rule — hand-set rather than machine-perfect */
+.rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong) 6%,
+    var(--color-line-strong) 94%,
+    transparent
+  );
+}
+
+/* Image frames: rounded, subtly irregular, like prints mounted by hand */
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-bone-deep);
+  box-shadow: var(--shadow-soft);
+}
+.frame-a {
+  border-radius: 1.1rem 1.5rem 1.2rem 1.6rem;
+}
+.frame-b {
+  border-radius: 1.6rem 1.1rem 1.5rem 1.2rem;
+}
+.frame-c {
+  border-radius: 1.3rem 1.3rem 1.7rem 1.1rem;
+}
+
+/* Handwritten margin note */
+.hand-note {
+  font-family: var(--font-hand);
+  color: var(--color-clay);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  transform: rotate(-1.6deg);
+}
+
+/* Long-form case-study prose */
+.prose-case p {
+  color: var(--color-ink-soft);
+  line-height: 1.75;
+  margin-bottom: 1.25em;
+  max-width: 65ch;
+}
+.prose-case h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+  margin: 2.2em 0 0.7em;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Motion — calm, physical, and honest about reduced-motion preferences
+   ========================================================================== */
+
+/* Hidden initial states are scoped to html.js (set by an inline script in the
+   layout), so content is never invisible for no-JS visitors or crawlers. */
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Slow image reveal: a bone-colored veil slides away */
+.img-reveal {
+  position: relative;
+}
+.js .img-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bone-deep);
+  transform-origin: top;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.img-reveal.is-visible::after {
+  transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .js .img-reveal::after {
+    transition: none;
+  }
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+  .js .img-reveal::after {
+    transform: scaleY(0);
+  }
+}
+
+/* Understated link hover: a rising underline in clay */
+.link-quiet {
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-clay), var(--color-clay));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+  padding-bottom: 2px;
+}
+.link-quiet:hover,
+.link-quiet:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Keyboard focus that matches the palette */
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
